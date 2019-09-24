@@ -1,4 +1,4 @@
-In this section I will explain everything about all static methods and constants available by using the Date method, **except for the methods that affect class instances**.
+In this section I will explain everything about all static functions and constants available by using the Date class, **except for the functions that affect class instances**.
 
 # General tools
 ## Check for leap years
@@ -60,9 +60,18 @@ constexpr static int SUNDAY = 0;
 ```
 
 ## Precomputed values
-There are also two pre-computed values (compile-time or launch time): 
+There are also two pre-computed values (normally at compile time): 
 ```c++
 constexpr static int NBR_SECONDS_IN_DAY = 24 * 60 * 60;
-const static int MAX_YEAR; // program launch time
+const static int MAX_YEAR; /* definition in .cpp */
 ```
 `MAX_YEAR` is the maximal year that you can represent on this computer. Basically it is the minimal value between the maximum number of years that a `time_t` can represent, and the maximal value that an `int` type can hold (because the year is internally stored as an int). It is normally computed at compile time but it may depend on your implementation.
+
+## Microseconds tools
+The following values are only relevant if the microsecond enabling macro is active; otherwise they are not defined.
+```c++
+constexpr static MicroSeconds MS_MAX = /* 1M */;
+constexpr static char NO_MS = 0;
+```
+The `MS_MAX` value is one unit above the max allowed Microseconds value; i.e. any MicroSeconds value must be < MS_MAX.
+The `NO_MS` value is to be used to ask the `Date::operator std::string` instance method not to represent microseconds.
