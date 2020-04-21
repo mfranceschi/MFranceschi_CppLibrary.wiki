@@ -1,3 +1,3 @@
-Welcome to the MyWorks wiki!
+Welcome to the MFranceschi CppLibrary wiki!
 
 [_Currently under construction_]
